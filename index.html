@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiant Slums | Zapowiedź Steam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #08080c;
+            --neon-pink: #ff0055;
+            --neon-blue: #00f0ff;
+            --neon-purple: #b500ff;
+            --text-main: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(255, 0, 85, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.08), transparent 25%);
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-purple);
+            animation: pulse-neon 2s infinite alternate;
+        }
+
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+        }
+
+        .glitch::before {
+            left: 2px;
+            text-shadow: -2px 0 var(--neon-pink);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim 5s infinite linear alternate-reverse;
+        }
+
+        .glitch::after {
+            left: -2px;
+            text-shadow: -2px 0 var(--neon-blue);
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch-anim2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 86px, 0); }
+            20% { clip: rect(32px, 9999px, 14px, 0); }
+            40% { clip: rect(78px, 9999px, 44px, 0); }
+            60% { clip: rect(12px, 9999px, 59px, 0); }
+            80% { clip: rect(49px, 9999px, 29px, 0); }
+            100% { clip: rect(65px, 9999px, 92px, 0); }
+        }
+
+        @keyframes glitch-anim2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(12px, 9999px, 54px, 0); }
+            40% { clip: rect(89px, 9999px, 23px, 0); }
+            60% { clip: rect(45px, 9999px, 78px, 0); }
+            80% { clip: rect(15px, 9999px, 34px, 0); }
+            100% { clip: rect(87px, 9999px, 12px, 0); }
+        }
+
+        @keyframes pulse-neon {
+            0% { text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink); }
+            100% { text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue); }
+        }
+
+        /* Hero Section */
+        header {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(to bottom, rgba(8,8,12,0.3) 0%, rgba(8,8,12,1) 100%), url('https://images.unsplash.com/photo-1555580399-53c076579b29?auto=format&fit=crop&q=80&w=1920') no-repeat center center/cover;
+            border-bottom: 2px solid var(--neon-purple);
+        }
+
+        header p {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+
+        .steam-btn {
+            margin-top: 40px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--neon-pink) inset;
+        }
+
+        .steam-btn:hover {
+            background: var(--neon-pink);
+            box-shadow: 0 0 30px var(--neon-pink);
+            transform: scale(1.05);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 10vw;
+            position: relative;
+        }
+
+        h2.section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--neon-blue);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+            border-bottom: 1px solid var(--neon-blue);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .story-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: var(--neon-pink);
+            font-weight: bold;
+        }
+
+        /* Mechanics */
+        .mechanic-box {
+            background: rgba(255, 0, 85, 0.05);
+            border-left: 4px solid var(--neon-pink);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 10px 10px 0;
+            animation: slideIn 1s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Districts Grid */
+        .districts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .district-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .district-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: var(--neon-blue);
+            transition: 0.4s;
+        }
+
+        .district-card:hover::before {
+            left: 0;
+        }
+
+        .district-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 10px 20px rgba(0, 240, 255, 0.1);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .district-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .district-card ul {
+            list-style: none;
+        }
+
+        .district-card ul li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        .district-card ul li::before {
+            content: '>';
+            color: var(--neon-pink);
+            position: absolute;
+            left: 0;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Creators */
+        .creators {
+            text-align: center;
+            background: rgba(181, 0, 255, 0.05);
+            padding: 60px 20px;
+            border-top: 1px solid rgba(181, 0, 255, 0.3);
+        }
+
+        .creators h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-purple);
+            margin-bottom: 30px;
+        }
+
+        .creator-names {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .creator {
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .creator:hover {
+            border-color: var(--neon-purple);
+            color: #fff;
+            text-shadow: 0 0 10px var(--neon-purple);
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #040406;
+            border-top: 1px solid #222;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="glitch" data-text="Radiant Slums">Radiant Slums</h1>
+        <p>PRZYSZŁOŚĆ. NEONY. PRZETRWANIE.</p>
+        <button class="steam-btn">Dodaj do Wishlisty na Steam</button>
+    </header>
+
+    <section id="about">
+        <h2 class="section-title">Wizja Cyberpunku</h2>
+        <p class="story-text">
+            Odkryj <span class="highlight">Noctyrę</span> i <span class="highlight">Synthirę</span> (oraz odległą Velmorę) — miasta przypominające Tokio tętniące nocnym życiem, skąpane w jaskrawych neonach i mroku slumsów. Wkrocz do unikalnej gry 2D Top-Down, w której granica między biedą a luksusem wyznaczana jest przez terytoria gangów i korporacyjne dzielnice.
+        </p>
+
+        <div class="mechanic-box">
+            <h3 style="font-family: 'Orbitron', sans-serif; color: var(--neon-pink); margin-bottom: 10px; font-size: 1.5rem;">Zabójcze Promieniowanie</h3>
+            <p style="font-size: 1.2rem;">
+                Słońce to Twój największy wróg. W losowych godzinach emituje ono zabójcze promieniowanie. 
+                Kiedy nadejdzie fala, musisz natychmiast szukać schronienia lub użyć rzadkich przedmiotów ochronnych. 
+                Czas gra na Twoją niekorzyść.
+            </p>
+        </div>
+    </section>
+
+    <section id="districts">
+        <h2 class="section-title">Eksploruj Metropolię</h2>
+        <div class="districts-grid">
+            
+            <div class="district-card">
+                <h3>1. Najgorsze Slumsy</h3>
+                <ul>
+                    <li>Twoje mieszkanie i okolica</li>
+                    <li>Pub z ofertą pracy (minigra łowienia)</li>
+                    <li>Drug Store (handel i przestępstwa)</li>
+                    <li>Monopolowy na szybkie zakupy</li>
+                </ul>
+            </div>
+
+            <div class="district-card">
+                <h3>2. Ratusz / Rynek</h3>
+                <ul>
+                    <li>Ratusz i Stacja policyjna</li>
+                    <li>Restauracje i sklepy odzieżowe</li>
+                    <li>Losowe stoiska handlowe</li>
+                    <li>Główny plac miejski</li>
+                </ul>
+            </div>
+
+            <div class="district-card">
+                <h3>3. Zwykła Dzielnica</h3>
+                <ul>
+                    <li>Mieszkalne blokowiska</li>
+                    <li>Zrujnowane metro (do zremontowania!)</li>
+                    <li>Plac budowy i budowlańcy</li>
+                </ul>
+            </div>
+
+            <div class="district-card" style="border-color: rgba(255, 0, 85, 0.3);">
+                <h3 style="color: var(--neon-pink);">4. Terytoria Gangów (PvE)</h3>
+                <ul>
+                    <li>Ciemne zaułki (pełne niebezpieczeństw)</li>
+                    <li>Zniszczone kasyno i kluby nocne</li>
+                    <li>Wejście do kanałów (Wymagana maska p-gaz)</li>
+                    <li>Podziemia opanowane przez zmutowane szczury</li>
+                    <li>Diler (Wymagany wysoki poziom szacunku)</li>
+                </ul>
+            </div>
+
+            <div class="district-card" style="border-color: rgba(181, 0, 255, 0.3);">
+                <h3 style="color: var(--neon-purple);">5. Dzielnica Bogaczy</h3>
+                <ul>
+                    <li>Banki i luksusowe korporacje</li>
+                    <li>Zadbany park miejski</li>
+                    <li>Pilnie strzeżony Szpital</li>
+                    <li>Imponująca posiadłość Prezydenta</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="creators">
+        <h2>Twórcy Gry</h2>
+        <div class="creator-names">
+            <div class="creator">Michał Jung</div>
+            <div class="creator">Adrian Gryczka</div>
+            <div class="creator">Kacper Mencweld</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Radiant Slums. Wszelkie prawa zastrzeżone.</p>
+    </footer>
+
+</body>
+</html>
